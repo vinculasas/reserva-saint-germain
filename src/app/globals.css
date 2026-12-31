@@ -24,7 +24,6 @@ body {
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background: #254b36;
 }
 
 button,
@@ -445,4 +444,151 @@ button {
 .brand-title,
 .project-brand {
   color: #26332e !important;
+}
+/* Fondo general dorado y blanco */
+html,
+body {
+  background:
+    radial-gradient(ellipse at 50% 45%, #ffffff 0%, transparent 55%),
+    linear-gradient(135deg, #d8c28e 0%, #fffdf7 48%, #e8d8b2 100%);
+}
+
+/* Cursor de desplazamiento en la proyección 3D */
+.map-viewport {
+  cursor: grab;
+}
+
+.map-viewport:active {
+  cursor: grabbing;
+}
+
+/* Paneles y ventanas superpuestas */
+.interface-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(20, 24, 20, 0.12);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+
+
+.interface-modal {
+  position: relative;
+  z-index: 101;
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  margin: 0;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 26px;
+  padding: 24px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 25px 80px rgba(40,32,18,.25);
+  color: #302b27;
+}
+
+.interface-modal a {
+  color: #80602e;
+}
+
+.interface-modal-close {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(214,182,111,.2);
+  font-size: 20px;
+}
+/* Contacto horizontal */
+.contact-button {
+  writing-mode: horizontal-tb !important;
+  flex-direction: row !important;
+  white-space: nowrap;
+}
+
+/* Evitar que el filtro quede detrás de otros controles */
+.map-viewport {
+  z-index: 1;
+}
+/* Estado del lote: colores diferenciados */
+.status-por-confirmar {
+  background: #e8def0 !important;
+  color: #70557f !important;
+  border: 1px solid rgba(112, 85, 127, 0.2);
+}
+
+/* Ficha de lote sobre todos los controles */
+.lot-panel {
+  z-index: 50 !important;
+  position: absolute;
+}
+
+/* Fondo desenfocado al abrir la ficha */
+.interface-backdrop {
+  z-index: 40;
+  cursor: default;
+}
+/* Colores de estado en la ficha del lote */
+.status-metric {
+  border: 1px solid transparent;
+}
+
+.status-metric.status-disponible {
+  background: #e1eddf;
+  border-color: #b8d1b4;
+  color: #426b40;
+}
+
+.status-metric.status-separado {
+  background: #f4e9ce;
+  border-color: #dfc994;
+  color: #86672e;
+}
+
+.status-metric.status-vendido {
+  background: #f1dddd;
+  border-color: #dfbaba;
+  color: #914f4f;
+}
+
+.status-metric.status-por-confirmar {
+  background: #e9e1f0;
+  border-color: #d1c1df;
+  color: #70557f;
+}
+
+.status-metric strong {
+  color: inherit;
+}
+@media (max-width: 480px) {
+  .interface-modal {
+    width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 20px;
+    border-radius: 22px;
+  }
+}
+
+/* Scroll exclusivo para la política de privacidad */
+body:has(.privacy-page) {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+html:has(.privacy-page) {
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.privacy-page {
+  min-height: 100dvh;
+  overflow: visible;
 }
